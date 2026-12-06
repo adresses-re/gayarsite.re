@@ -514,7 +514,31 @@
       :root { --cell-size: clamp(28px, 7.5vw, 40px); }
       .vocab-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+/* ── Jeu enfantin multi-étapes Izidor ── */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+:root{--cream:#fff8e9;--paper:#fffdf6;--sun:#f6d45c;--green:#638b56;--green2:#3e7055;--ink:#46372d;--muted:#806d5d;--line:#ead9b9;--pale:#edf5e8;--red:#b85f49}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#d7eee7,#f6edcf 440px,var(--cream));font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh}button{font:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1020px;margin:auto;padding:12px 15px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:1000;color:#426b4c}.brand{display:flex;gap:8px;align-items:center}.flower{display:grid;place-items:center;background:#fff9e6;width:36px;height:36px;border-radius:13px;font-size:21px;box-shadow:0 3px #e7d49e}.stars{background:#fff9e9;border:1px solid #e8d8b8;border-radius:99px;padding:8px 12px;font-size:.82rem}
+.hero{display:grid;grid-template-columns:1fr 155px;gap:12px;align-items:center;background:#fff9e9;border:3px solid white;border-radius:23px;padding:13px 18px;box-shadow:0 8px 24px #65462a16}.hero h1{font:800 clamp(1.7rem,5vw,2.5rem)/.98 'Baloo 2';color:#5e814e;margin:0 0 5px}.hero p{margin:0;color:#705d48;font-weight:800;line-height:1.35}.hero img{width:100%;height:112px;object-fit:cover;object-position:center 34%;border-radius:15px;border:2px solid #f0dfb8}
+main{margin-top:14px}.map{background:#fffdf6;border:1px solid var(--line);border-radius:20px;padding:13px;box-shadow:0 7px 20px #65462a12;margin-bottom:13px}.maptop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.maptop h2{font:800 1.2rem 'Baloo 2';color:#5d7e4c;margin:0}.maptop small{color:#8a765c;font-weight:900}.mapstats{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.mapstats small{color:#8a765c;font-weight:900}.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stage{border:2px solid #e9dec8;border-radius:15px;padding:9px 5px;background:#fffaf0;color:#6b5945;font-weight:1000;text-align:center;min-width:0}.stage .emoji{display:block;font-size:1.65rem}.stage strong{display:block;font-size:.82rem}.stage small{font-size:.68rem;color:#98846b}.stage.active{background:#fff1bd;border-color:#e5c25b}.stage.done{background:#edf5e8;border-color:#b9d5a9}.stage:disabled{opacity:.72;cursor:default}
+.instruction{display:flex;gap:9px;align-items:center;padding:11px 14px;background:#eaf3e4;border:1px solid #cfe0c5;border-radius:15px;margin-bottom:13px;font-weight:900;color:#4e704b}.instruction span:first-child{font-size:1.5rem}
+.game{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(255px,.8fr);gap:13px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:21px;box-shadow:0 9px 24px #65462a14;overflow:hidden}.head{background:linear-gradient(110deg,#638b56,#3e7055);color:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.head h2{font:800 1.2rem 'Baloo 2';margin:0}.head span{font-size:.72rem;font-weight:1000;background:#ffffff25;border:1px solid #ffffff50;border-radius:99px;padding:6px 9px;white-space:nowrap}
+.boardarea{padding:14px 10px 8px}.say{text-align:center;font-weight:1000;color:#607e50;margin:0 0 10px;min-height:22px}.boardscroll{overflow:auto;padding:2px 1px 8px}.board{display:grid;gap:2px;width:min(100%,470px);margin:auto}.cell{aspect-ratio:1;position:relative;background:#fff;border:1px solid #d8c8a8;border-radius:5px;display:grid;place-items:center;font:800 clamp(.7rem,2.4vw,1.12rem) 'Baloo 2';color:#426b4c;min-width:0;padding:0}.cell.block{background:transparent;border:0;pointer-events:none}.cell.active{background:#fff0b4;border:2px solid #e7b83f}.cell.correct{background:#e6f2dc;border-color:#a9c897}.cell .num{position:absolute;top:0;left:2px;font:800 7px Nunito;color:#947c58;line-height:1}.progressline{font-size:.78rem;color:#806d5d;font-weight:900;text-align:center;margin:5px}
+.clues{padding:13px}.clues h3{font:800 1.1rem 'Baloo 2';color:#5d7e4c;margin:0 0 8px}.cluelist{display:grid;gap:6px}.clue{width:100%;text-align:left;display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #e9dec8;border-radius:12px;background:#fffaf0;color:#645441;font-weight:900;line-height:1.2;font-size:.85rem}.clue.active{background:#fff1bf;border-color:#e7c45d}.clue.done{background:#edf5e8;border-color:#c8dfbc}.clue .arrow{font-size:1rem;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f0e5c9;flex:none}.clue small{display:block;color:#9a866d;font-size:.68rem;margin-top:3px}
+.tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:0 10px 12px}.tool{border:1px solid #ddcfb3;background:#fffdf6;border-radius:12px;padding:9px 12px;color:#6b5945;font-weight:1000;font-size:.82rem}.tool.gold{background:#ffedb3;border-color:#e9cf79;color:#735523}
+.keyboard{padding:10px;background:#f7f0df;border-top:1px solid #eadfc8}.keyrow{display:flex;justify-content:center;gap:4px;margin:4px auto;max-width:440px}.key{flex:1;max-width:37px;height:38px;border:1px solid #dfd1b3;border-bottom:4px solid #d4c19b;border-radius:9px;background:#fffdf6;color:#514532;font-weight:1000}.key:active{transform:translateY(2px);border-bottom-width:2px}.key.wide{max-width:62px;background:#e8f2e4;color:#456a48;font-size:.75rem}
+.feedback{min-height:28px;text-align:center;padding:8px 10px 12px;font-weight:1000;color:#60834f}.feedback.bad{color:var(--red)}.tip{margin-top:10px;background:#fff4d5;border:1px solid #ebdcae;border-radius:14px;padding:11px;font-size:.82rem;font-weight:800;line-height:1.35;color:#79623e}.tip b{color:#906d2e}
+.modalbg{display:none;position:fixed;inset:0;background:#382d2399;z-index:5;place-items:center;padding:16px}.modalbg.show{display:grid}.modal{max-width:380px;background:#fff9e9;border:5px solid white;border-radius:25px;padding:24px;text-align:center;box-shadow:0 20px 60px #24180e55}.modal .big{font-size:3rem}.modal h2{font:800 2rem 'Baloo 2';color:#5d824e;margin:5px 0}.modal p{font-weight:800;color:#76644e;line-height:1.4}.primary{border:0;border-radius:15px;padding:12px 20px;background:linear-gradient(#ffe47a,#f3c64b);color:#614820;font-weight:1000;box-shadow:0 4px #c18e2e}
+@media(max-width:700px){.wrap{padding:9px 9px 25px}.hero{grid-template-columns:1fr 92px;padding:11px}.hero img{height:94px}.stages{gap:5px}.stage{padding:7px 2px}.stage .emoji{font-size:1.35rem}.stage strong{font-size:.72rem}.stage small{font-size:.61rem}.game{grid-template-columns:1fr}.boardarea{padding:11px 7px 6px}.board{width:min(100%,440px)}.clues{order:2}.key{height:37px}.head h2{font-size:1.05rem}}
+@media(max-width:390px){.stage .emoji{font-size:1.15rem}.stage strong{font-size:.66rem}.stage small{font-size:.57rem}.key{height:34px}.keyrow{gap:3px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.izidor-game{max-width:980px;margin:0 auto 36px;padding:0 2px 24px}
+.izidor-game .top,.izidor-game .hero{display:none}
+
+</style>
 </head>
 <body>
 
@@ -545,83 +569,168 @@
         </div>
       </div>
 
-      <div class="intro-band">
-        <p>📖 Remplis la grille à partir des définitions. Clique sur une case ou une définition pour la sélectionner, saisis les lettres avec le clavier ou les touches, puis vérifie tes réponses. Bonne exploration !</p>
-      </div>
+      <div class="intro-band"><p>🌺 Pars à l’aventure avec Ti Malo ! Choisis un endroit, touche un indice, puis trouve les lettres. Tu peux demander de l’aide à Izidor à tout moment. Amuse-toi bien !</p></div>
 
       <div class="game-wrap">
-        <div class="crossword-container">
-          <div class="crossword-header">
-            <div class="crossword-header-text">
-              <h2>Mots fléchés — Le Trésor d'Izidor</h2>
-              <p>Un conte réunionnais · gayarsite.re</p>
-            </div>
-            <span class="header-badge">🌺 Créole</span>
-          </div>
-          <div class="crossword-body">
+<div class="izidor-game">
 
-            <div class="score-bar">
-              <span class="score-text">Mots trouvés : <span id="foundCount">0</span> / <span id="totalCount">0</span></span>
-              <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-            </div>
 
-            <div class="grid-wrapper">
-              <div class="crossword-grid" id="crosswordGrid"></div>
-            </div>
-
-            <div class="message" id="messageArea">Clique sur une case ou une définition pour commencer ✦</div>
-
-            <div class="keyboard" id="keyboard">
-              <div class="kb-row" id="kbRow1"></div>
-              <div class="kb-row" id="kbRow2"></div>
-              <div class="kb-row" id="kbRow3"></div>
-            </div>
-
-            <div class="action-buttons">
-              <button class="action-btn verify" id="verifyBtn">🔍 Vérifier</button>
-              <button class="action-btn hint"   id="hintBtn">💡 Indice</button>
-              <button class="action-btn reset"  id="resetBtn">↺ Effacer tout</button>
-            </div>
-
-            <div class="clues-container">
-              <div class="clue-col">
-                <h3>➡ Horizontal</h3>
-                <div id="cluesAcross"></div>
-              </div>
-              <div class="clue-col">
-                <h3>↓ Vertical</h3>
-                <div id="cluesDown"></div>
-              </div>
-            </div>
-
-            <div class="vocab-section">
-              <h3>🌺 Vocabulaire créole réunionnais</h3>
-              <div class="vocab-grid">
-                <div class="vocab-item">
-                  <span class="vocab-word">🏠 Zarboutan</span>
-                  <span class="vocab-def">Pilier qui soutient la case. Symbole de solidité et de famille.</span>
-                </div>
-                <div class="vocab-item">
-                  <span class="vocab-word">🌿 Ravine</span>
-                  <span class="vocab-def">Couloir creusé par l'eau dans la montagne, mystérieux et profond.</span>
-                </div>
-                <div class="vocab-item">
-                  <span class="vocab-word">🐂 Bœuf moka</span>
-                  <span class="vocab-def">Bœuf réunionnais avec une bosse, utilisé dans les champs de canne.</span>
-                </div>
-                <div class="vocab-item">
-                  <span class="vocab-word">🎒 Goni</span>
-                  <span class="vocab-def">Grand sac en toile de jute pour porter le trésor.</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
+<main>
+<section class="map"><div class="maptop"><h2>🗺️ Ton chemin vers le trésor</h2><div class="mapstats"><small id="mapcount">Étape 1 sur 4</small><small id="score">⭐ 0 / 24 mots</small></div></div><div class="stages" id="stages"></div></section>
+<div class="instruction"><span>👆</span><span>Choisis un indice, puis touche les lettres. Tu peux demander de l'aide quand tu veux !</span></div>
+<section class="game">
+<div class="panel"><div class="head"><h2 id="stageTitle">🏡 Le village d'Izidor</h2><span id="stageWords">6 MOTS</span></div>
+<div class="boardarea"><p class="say" id="say">Choisis un indice pour commencer 😊</p><div class="boardscroll"><div class="board" id="board" aria-label="Grille de mots croisés"></div></div><div class="progressline" id="wordProgress">Les cases jaunes montrent le mot choisi.</div></div>
+<div class="tools"><button class="tool gold" id="hint">💛 Aide-moi</button><button class="tool" id="erase">⌫ Effacer</button><button class="tool" id="check">✓ Vérifier</button></div>
+<div class="keyboard"><div class="keyrow" data-row="1"></div><div class="keyrow" data-row="2"></div><div class="keyrow" data-row="3"></div></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite">Tu peux y arriver ! 🌞</div></div>
+<aside class="panel clues"><h3>💡 Les indices d'Izidor</h3><div class="cluelist" id="clues"></div><div class="tip" id="tip"><b>Petit conseil :</b> touche un indice pour voir les cases de son mot.</div></aside>
+</section></main></div>
+<div class="modalbg" id="stageModal"><div class="modal"><div class="big" id="modalEmoji">🎉</div><h2 id="modalTitle">Bravo !</h2><p id="modalText">Tu as terminé cette étape.</p><button class="primary" id="next">Continuer l'aventure →</button></div></div>
+<div class="modalbg" id="finalModal"><div class="modal"><div class="big">🏆🌺💰</div><h2>Le trésor est à toi !</h2><p>Bravo, explorateur ! Tu as retrouvé les 24 mots et parcouru le chemin avec Ti Malo. Le plus beau trésor, c'est celui qu'on partage.</p><button class="primary" id="restart">Rejouer toute l'aventure</button></div></div>
+<script>
+(()=>{
+const stages=[
+ {name:'Le village',title:'🏡 Le village d’Izidor',emoji:'🏡',words:[
+  ['IZIDOR','Le vieux monsieur de notre histoire.','👴'],
+  ['TIMALO','Le petit garçon qui part à l’aventure.','🧒'],
+  ['CASE','Une maison traditionnelle de La Réunion.','🏠'],
+  ['CHIEN','L’animal qui accompagne Ti Malo.','🐕'],
+  ['JARDIN','L’endroit où poussent les fleurs et légumes.','🌱'],
+  ['FAMILLE','Les personnes qui nous aiment et nous entourent.','❤️']]},
+ {name:'La ravine',title:'💧 La ravine mystérieuse',emoji:'💧',words:[
+  ['RAVINE','Un passage creusé dans la montagne par l’eau.','💦'],
+  ['ROCHE','Un gros morceau de pierre.','🪨'],
+  ['EAU','On la boit et elle coule dans la ravine.','💧'],
+  ['ARBRE','Il a un tronc, des branches et des feuilles.','🌳'],
+  ['FEUILLE','Elle pousse sur une branche.','🍃'],
+  ['PIERRE','Elle est dure et se trouve au sol.','🪨']]},
+ {name:'Le jardin',title:'🌿 Le jardin secret',emoji:'🌿',words:[
+  ['POTAGER','Le jardin où poussent les légumes.','🥕'],
+  ['TOMATE','Un légume-fruit souvent rouge.','🍅'],
+  ['BANANE','Un fruit jaune qui pousse en régime.','🍌'],
+  ['FLEUR','Elle sent bon et met de la couleur au jardin.','🌺'],
+  ['GONI','Un sac traditionnel en toile de jute.','🎒'],
+  ['CANNE','Une plante haute qui donne du sucre.','🌾']]},
+ {name:'Le trésor',title:'💰 Le trésor à partager',emoji:'💰',words:[
+  ['TRESOR','Ce que Ti Malo cherche dans cette aventure.','💎'],
+  ['COFFRE','Une grande boîte qui garde un secret.','🧰'],
+  ['OR','Un métal précieux et jaune.','🥇'],
+  ['PARTAGE','Quand on donne aussi aux autres.','🤝'],
+  ['AMOUR','Un sentiment très fort pour ceux qu’on aime.','💛'],
+  ['REUNION','Le nom de notre belle île.','🏝️']]}
+];
+const across=['AZERTYUIOP','QSDFGHJKLM','WXCVBN'];
+let stageIndex=0, active=0, cursor=0, layouts=[], progress=stages.map(s=>s.words.map(()=>[])), stageDone=stages.map(()=>false);
+const $=id=>document.getElementById(id);
+function buildLayout(words){
+ const size=17, cells=Array.from({length:size},()=>Array(size).fill(null)), placed=[];
+ function canPlace(word,r,c,dir){
+  let intersections=0;
+  for(let i=0;i<word.length;i++){
+   let rr=r+(dir==='down'?i:0),cc=c+(dir==='across'?i:0);
+   if(rr<1||cc<1||rr>=size-1||cc>=size-1)return null;
+   let existing=cells[rr][cc];
+   if(existing){if(existing.ch!==word[i])return null;intersections++;}
+   else{
+    let sides=dir==='across'?[[rr-1,cc],[rr+1,cc]]:[[rr,cc-1],[rr,cc+1]];
+    if(sides.some(([y,x])=>cells[y][x]))return null;
+   }
+   let before=dir==='across'?[rr,cc-1]:[rr-1,cc],after=dir==='across'?[rr,cc+1]:[rr+1,cc];
+   if(i===0&&cells[before[0]]?.[before[1]])return null;
+   if(i===word.length-1&&cells[after[0]]?.[after[1]])return null;
+  }
+  return intersections;
+ }
+ function commit(item){
+  for(let i=0;i<item.word.length;i++){
+   let r=item.r+(item.dir==='down'?i:0),c=item.c+(item.dir==='across'?i:0);
+   if(!cells[r][c])cells[r][c]={ch:item.word[i],words:[],number:null};
+   cells[r][c].words.push(item.id);
+  }
+  placed.push(item);
+ }
+ const first=words[0];commit({id:0,word:first[0],r:8,c:5,dir:'across',number:1});
+ for(let id=1;id<words.length;id++){
+  const word=words[id];let best=null;
+  for(const p of placed){
+   const otherDir=p.dir==='across'?'down':'across';
+   for(let a=0;a<p.word.length;a++)for(let b=0;b<word.length;b++){
+    if(p.word[a]!==word[b])continue;
+    let r=p.r+(p.dir==='down'?a:0)-(otherDir==='down'?b:0);
+    let c=p.c+(p.dir==='across'?a:0)-(otherDir==='across'?b:0);
+    let score=canPlace(word,r,c,otherDir);
+    if(score!==null&&score>0){let center=Math.abs(r-8)+Math.abs(c-8);let candidate={id,word,r,c,dir:otherDir,number:id+1,score:score*10-center};if(!best||candidate.score>best.score)best=candidate;}
+   }
+  }
+  if(best)commit(best);
+  else{
+   let dir=id%2?'down':'across',r=1+id*2,c=1;
+   let fallback={id,word,r,c,dir,number:id+1};
+   // find a clear separate row/column if no legal crossing is available
+   for(let tries=0;tries<10;tries++){let rr=dir==='across'?1+tries*1:r,cc=dir==='down'?1+tries*1:c;let ok=true;for(let j=0;j<word.length;j++){let y=rr+(dir==='down'?j:0),x=cc+(dir==='across'?j:0);if(y>=size-1||x>=size-1||cells[y][x])ok=false;}if(ok){fallback.r=rr;fallback.c=cc;break;}}
+   commit(fallback);
+  }
+ }
+ // compact occupied grid into centered board
+ let minR=size,minC=size,maxR=0,maxC=0;
+ for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(cells[r][c]){minR=Math.min(minR,r);minC=Math.min(minC,c);maxR=Math.max(maxR,r);maxC=Math.max(maxC,c);}
+ let h=maxR-minR+1,w=maxC-minC+1,grid=Array.from({length:h},()=>Array(w).fill(null));
+ for(let r=minR;r<=maxR;r++)for(let c=minC;c<=maxC;c++)if(cells[r][c])grid[r-minR][c-minC]=cells[r][c];
+ placed.forEach(p=>{p.r-=minR;p.c-=minC;});
+ // assign numbers by word start
+ placed.forEach(p=>{grid[p.r][p.c].number=p.id+1;});
+ return {grid,placed,h,w};
+}
+function stage(){return stages[stageIndex]}function layout(){return layouts[stageIndex]}function entry(){return layout().placed.find(p=>p.id===active)}
+function currentVals(id){return progress[stageIndex][id]}
+function coords(e,i){return [e.r+(e.dir==='down'?i:0),e.c+(e.dir==='across'?i:0)]}
+function renderStages(){
+ $('stages').innerHTML='';stages.forEach((s,i)=>{let b=document.createElement('button');b.className='stage'+(i===stageIndex?' active':'')+(stageDone[i]?' done':'');b.disabled=i>stageIndex&&!stageDone[i];b.innerHTML=`<span class="emoji">${stageDone[i]?'⭐':s.emoji}</span><strong>${s.name}</strong><small>${stageDone[i]?'Terminé !':i>stageIndex?'🔒':`${s.words.length} mots`}</small>`;b.onclick=()=>{if(i<=stageIndex||stageDone[i]){stageIndex=i;active=0;cursor=0;renderAll();}};$('stages').append(b);});
+ $('mapcount').textContent=`Étape ${stageIndex+1} sur ${stages.length}`;
+}
+function renderBoard(){
+ const L=layout(),b=$('board');b.innerHTML='';b.style.gridTemplateColumns=`repeat(${L.w},minmax(0,1fr))`;
+ for(let r=0;r<L.h;r++)for(let c=0;c<L.w;c++){
+  const d=L.grid[r][c],cell=document.createElement('button');cell.type='button';
+  if(!d){cell.className='cell block';cell.tabIndex=-1;b.append(cell);continue;}
+  let letter='';
+  d.words.forEach(id=>{let p=L.placed.find(x=>x.id===id);let i=Array.from({length:p.word.length},(_,n)=>coords(p,n).join(',')).indexOf(`${r},${c}`);letter=currentVals(id)[i]||letter;});
+  let chosen=entry(),idx=chosen?Array.from({length:chosen.word.length},(_,i)=>coords(chosen,i).join(',')).indexOf(`${r},${c}`):-1;
+  let allDone=d.words.every(id=>currentVals(id).join('')===L.placed.find(x=>x.id===id).word);
+  cell.className='cell'+(idx>=0?' active':'')+(allDone?' correct':'');
+  if(d.number){let n=document.createElement('span');n.className='num';n.textContent=d.number;cell.append(n);}
+  let l=document.createElement('span');l.textContent=letter;cell.append(l);
+  cell.addEventListener('click',()=>{let options=d.words;active=options.includes(active)?(options.find(id=>id!==active)??active):options[0];let e=entry();cursor=Array.from({length:e.word.length},(_,i)=>coords(e,i).join(',')).indexOf(`${r},${c}`);renderAll();});
+  b.append(cell);
+ }
+}
+function renderClues(){
+ const box=$('clues');box.innerHTML='';stage().words.forEach((data,id)=>{let p=layout().placed.find(x=>x.id===id);let b=document.createElement('button');let done=currentVals(id).join('')===data[0];b.className='clue'+(active===id?' active':'')+(done?' done':'');b.innerHTML=`<span class="arrow">${p.dir==='across'?'➡️':'⬇️'}</span><span>${id+1}. ${data[1]}<small>${data[0].length} lettres · ${done?'Bravo, trouvé !':'À toi de jouer'}</small></span>`;b.onclick=()=>{active=id;cursor=firstEmpty(entry());renderAll();$('tip').innerHTML='<b>Petit indice :</b> '+data[1]+' '+data[2];};box.append(b);});
+}
+function firstEmpty(e){let a=currentVals(e.id);let i=a.findIndex(x=>!x);return i<0?0:i}
+function renderAll(){
+ renderStages();$('stageTitle').textContent=stage().title;$('stageWords').textContent=`${stage().words.length} MOTS`;
+ $('score').textContent=`⭐ ${stages.reduce((n,s,i)=>n+progress[i].filter((v,j)=>v.join('')===s.words[j][0]).length,0)} / 24 mots`;
+ renderBoard();renderClues();let e=entry(),data=stage().words[active];$('say').textContent=data[2]+' '+data[1];$('wordProgress').textContent=`Mot ${active+1} sur ${stage().words.length} · ${e.word.length} lettres`;
+}
+function setCell(e,i,ch){let [r,c]=coords(e,i),d=layout().grid[r][c];d.words.forEach(id=>{let p=layout().placed.find(x=>x.id===id);let j=Array.from({length:p.word.length},(_,n)=>coords(p,n).join(',')).indexOf(`${r},${c}`);if(j>=0)currentVals(id)[j]=ch;});}
+function type(ch){let e=entry();if(currentVals(e.id).join('')===e.word)return;let i=cursor;if(i<0||i>=e.word.length)i=firstEmpty(e);setCell(e,i,ch);cursor=Math.min(i+1,e.word.length-1);renderAll();}
+function erase(){let e=entry(),a=currentVals(e.id);let i=Math.min(cursor,e.word.length-1);if(!a[i]){while(i>=0&&!a[i])i--;}if(i>=0){setCell(e,i,'');cursor=i;renderAll();}}
+function verify(){let e=entry();if(currentVals(e.id).join('')===e.word){$('feedback').className='feedback';$('feedback').textContent='🌟 Bravo ! Tu as trouvé : '+e.word+' !';renderAll();let next=layout().placed.find(p=>currentVals(p.id).join('')!==p.word);if(!next){stageDone[stageIndex]=true;setTimeout(()=>{if(stageIndex===stages.length-1){$('finalModal').classList.add('show');}else{$('modalEmoji').textContent=stage().emoji+' ⭐';$('modalTitle').textContent='Étape terminée !';$('modalText').textContent='Super travail ! Tu as trouvé les 6 mots. Prêt à découvrir le prochain endroit ?';$('stageModal').classList.add('show');}},450);}else{active=next.id;cursor=firstEmpty(next);setTimeout(()=>{renderAll();$('feedback').textContent='Très bien ! Voici le prochain mot 😊';},550);}}else{$('feedback').className='feedback bad';$('feedback').textContent='Presque ! Regarde les lettres et réessaie 😊';}}
+function hint(){let e=entry(),a=currentVals(e.id);let i=a.findIndex((v,n)=>v!==e.word[n]);if(i<0)return;setCell(e,i,e.word[i]);cursor=Math.min(i+1,e.word.length-1);renderAll();$('feedback').textContent='💛 Une lettre offerte. Continue !';}
+function buildKeyboard(){across.forEach((row,i)=>{let el=document.querySelector(`[data-row="${i+1}"]`);if(i===2){let back=document.createElement('button');back.className='key wide';back.textContent='⌫';back.onclick=erase;el.append(back);} [...row].forEach(ch=>{let b=document.createElement('button');b.className='key';b.textContent=ch;b.onclick=()=>type(ch);el.append(b);});if(i===2){let ok=document.createElement('button');ok.className='key wide';ok.textContent='OK';ok.onclick=verify;el.append(ok);}});}
+$('hint').onclick=hint;$('erase').onclick=erase;$('check').onclick=verify;
+$('next').onclick=()=>{$('stageModal').classList.remove('show');stageIndex=Math.min(stageIndex+1,stages.length-1);active=0;cursor=0;renderAll();$('feedback').textContent='Nouvel endroit, nouvelle aventure ! 🌴';};
+$('restart').onclick=()=>{stageIndex=0;active=0;cursor=0;progress=stages.map(s=>s.words.map(()=>[]));stageDone=stages.map(()=>false);$('finalModal').classList.remove('show');renderAll();};
+document.addEventListener('keydown',e=>{if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());else if(e.key==='Backspace')erase();else if(e.key==='Enter')verify();});
+layouts=stages.map(s=>buildLayout(s.words));progress=stages.map(s=>s.words.map(()=>[]));buildKeyboard();renderAll();
+})();
+</script>
       </div>
 
       <div class="other-games">
-        <h2>Les autres jeux d'Izidor</h2>
+        <h2>Encore des aventures à découvrir</h2>
         <div class="games-grid">
           <a href="labyrinthe.html"    class="game-card"><div class="icon">🧩</div><h3>Labyrinthe</h3><p>Guide Ti Malo dans la ravine</p></a>
           <a href="mots-croises.html"  class="game-card"><div class="icon">📝</div><h3>Mots croisés</h3><p>Retrouve les mots du conte</p></a>
@@ -662,355 +771,7 @@
     </div>
   </div>
 
-  <script>
-  (function () {
-    'use strict';
+  
 
-    const WORDS = [
-      { word: "IZIDOR",  dir: "H", row: 0,  col: 0, num: 1, clue: "Le vieux monsieur du conte, gardien du trésor" },
-      { word: "RAVINE",  dir: "H", row: 2,  col: 0, num: 3, clue: "Couloir creusé par l'eau où Ti Malo trouve le coffre" },
-      { word: "TRESOR",  dir: "H", row: 4,  col: 0, num: 5, clue: "Ce que Ti Malo découvre entre deux rochers" },
-      { word: "PARTAGE", dir: "H", row: 6,  col: 0, num: 7, clue: "Valeur principale : donner aux autres" },
-      { word: "FAMILLE", dir: "H", row: 8,  col: 0, num: 9, clue: "Le vrai trésor selon la femme d'Izidor" },
-      { word: "COFFRE",  dir: "H", row: 10, col: 0, num: 11, clue: "Boîte en bois fermée par un cadenas rouillé" },
-      { word: "TIMALO",  dir: "V", row: 0,  col: 3, num: 2,  clue: "Le petit garçon qui découvre le coffre dans la ravine" },
-      { word: "POTAGER", dir: "V", row: 0,  col: 7, num: 4,  clue: "Jardin où Izidor enterre le coffre" },
-      { word: "REUNION", dir: "V", row: 2,  col: 9, num: 6,  clue: "Île de l'océan Indien où se passe le conte" },
-      { word: "BOEUF",   dir: "V", row: 4,  col: 5, num: 8,  clue: "Animal qu'Izidor achète pour montrer sa richesse" }
-    ];
-
-    const ROWS = 12, COLS = 12;
-    let grid    = Array.from({length: ROWS}, () => Array.from({length: COLS}, () => ({ letter:'', black:true })));
-    let userGrid= Array.from({length: ROWS}, () => Array(COLS).fill(''));
-    let numbering = {}, wordMap = {};
-    let currentFocus = { row:-1, col:-1, dir:'H', word:null };
-    let solvedWords = {}, hintCount = 0;
-
-    // Build grid
-    WORDS.forEach(w => {
-      for (let i = 0; i < w.word.length; i++) {
-        let r = w.dir==='H' ? w.row       : w.row + i;
-        let c = w.dir==='H' ? w.col + i   : w.col;
-        if (r < ROWS && c < COLS) {
-          grid[r][c].black  = false;
-          grid[r][c].letter = w.word[i];
-        }
-      }
-      let key = `${w.row},${w.col}`;
-      if (!numbering[key]) numbering[key] = w.num;
-      wordMap[`${w.num}${w.dir}`] = w;
-    });
-
-    function renderGrid() {
-      const container = document.getElementById('crosswordGrid');
-      container.style.gridTemplateColumns = `repeat(${COLS}, var(--cell-size))`;
-      container.innerHTML = '';
-
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const cell = grid[r][c];
-          const div  = document.createElement('div');
-          div.className = 'grid-cell';
-
-          if (cell.black) {
-            div.classList.add('black');
-          } else {
-            const num = numbering[`${r},${c}`];
-            if (num) {
-              const span = document.createElement('span');
-              span.className = 'cell-number';
-              span.textContent = num;
-              div.appendChild(span);
-            }
-            const input = document.createElement('input');
-            input.type     = 'text';
-            input.maxLength = 1;
-            input.value    = userGrid[r][c] || '';
-            input.setAttribute('aria-label', `Case ligne ${r+1} colonne ${c+1}`);
-            input.dataset.row = r;
-            input.dataset.col = c;
-            input.readOnly = true; // keyboard-controlled only for clean UX on mobile
-
-            div.addEventListener('click', () => {
-              // Toggle direction if clicking same word
-              if (currentFocus.row === r && currentFocus.col === c && currentFocus.word) {
-                const alt = findWordAt(r, c, currentFocus.dir === 'H' ? 'V' : 'H');
-                if (alt) { currentFocus.dir = alt.dir; setFocus(r, c); return; }
-              }
-              setFocus(r, c);
-            });
-            div.appendChild(input);
-          }
-          container.appendChild(div);
-        }
-      }
-    }
-
-    function setFocus(row, col, preferDir) {
-      document.querySelectorAll('.grid-cell').forEach(c => c.classList.remove('highlight','current'));
-
-      let word = findWordAt(row, col, preferDir || currentFocus.dir);
-      if (!word) word = findWordAt(row, col); // any direction
-      if (!word) return;
-
-      currentFocus = { row, col, dir: word.dir, word };
-
-      for (let i = 0; i < word.word.length; i++) {
-        let r = word.dir==='H' ? word.row       : word.row + i;
-        let c = word.dir==='H' ? word.col + i   : word.col;
-        const inp = document.querySelector(`.grid-cell input[data-row="${r}"][data-col="${c}"]`);
-        if (inp) inp.parentElement.classList.add('highlight');
-      }
-      const curInp = document.querySelector(`.grid-cell input[data-row="${row}"][data-col="${col}"]`);
-      if (curInp) { curInp.parentElement.classList.add('current'); curInp.focus(); }
-
-      document.querySelectorAll('.clue-item').forEach(el => el.classList.remove('active'));
-      const clueEl = document.getElementById(`clue-${word.num}${word.dir}`);
-      if (clueEl) { clueEl.classList.add('active'); clueEl.scrollIntoView({block:'nearest',behavior:'smooth'}); }
-
-      const msg = document.getElementById('messageArea');
-      msg.textContent = `✦ ${word.clue}`;
-      msg.className = 'message';
-    }
-
-    function findWordAt(row, col, preferDir) {
-      let h = null, v = null;
-      for (const w of WORDS) {
-        if (w.dir==='H' && w.row===row && col>=w.col && col<w.col+w.word.length) h = w;
-        if (w.dir==='V' && w.col===col && row>=w.row && row<w.row+w.word.length) v = w;
-      }
-      if (preferDir==='H' && h) return h;
-      if (preferDir==='V' && v) return v;
-      return h || v;
-    }
-
-    function writeCell(r, c, letter) {
-      if (solvedWords[`${findWordAt(r,c)?.num}${findWordAt(r,c)?.dir}`]) return;
-      userGrid[r][c] = letter;
-      const inp = document.querySelector(`.grid-cell input[data-row="${r}"][data-col="${c}"]`);
-      if (inp) {
-        inp.value = letter;
-        inp.parentElement.classList.remove('wrong');
-      }
-      if (letter) checkWordCompletion(r, c);
-    }
-
-    function checkWordCompletion(row, col) {
-      const word = findWordAt(row, col);
-      if (!word) return;
-      const key = `${word.num}${word.dir}`;
-      if (solvedWords[key]) return;
-
-      let allCorrect = true;
-      for (let i = 0; i < word.word.length; i++) {
-        let r = word.dir==='H' ? word.row       : word.row + i;
-        let c = word.dir==='H' ? word.col + i   : word.col;
-        if (userGrid[r][c] !== word.word[i]) { allCorrect = false; break; }
-      }
-
-      if (allCorrect) {
-        solvedWords[key] = true;
-        for (let i = 0; i < word.word.length; i++) {
-          let r = word.dir==='H' ? word.row       : word.row + i;
-          let c = word.dir==='H' ? word.col + i   : word.col;
-          const inp = document.querySelector(`.grid-cell input[data-row="${r}"][data-col="${c}"]`);
-          if (inp) { inp.parentElement.classList.add('correct'); inp.parentElement.classList.remove('highlight','current','wrong'); }
-        }
-        const clueEl = document.getElementById(`clue-${key}`);
-        if (clueEl) clueEl.classList.add('done');
-        updateScore();
-        checkWin();
-      }
-    }
-
-    function updateScore() {
-      const found = Object.keys(solvedWords).length;
-      document.getElementById('foundCount').textContent = found;
-      document.getElementById('totalCount').textContent = WORDS.length;
-      document.getElementById('progressFill').style.width = (found / WORDS.length * 100) + '%';
-    }
-
-    function checkWin() {
-      if (Object.keys(solvedWords).length === WORDS.length) {
-        setTimeout(() => { document.getElementById('winOverlay').classList.add('visible'); }, 400);
-      }
-    }
-
-    function verify() {
-      let wrong = 0;
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (!grid[r][c].black && userGrid[r][c]) {
-            const inp = document.querySelector(`.grid-cell input[data-row="${r}"][data-col="${c}"]`);
-            if (!inp) continue;
-            if (userGrid[r][c] !== grid[r][c].letter) {
-              inp.parentElement.classList.add('wrong');
-              inp.parentElement.classList.remove('highlight');
-              wrong++;
-            } else {
-              inp.parentElement.classList.remove('wrong');
-            }
-          }
-        }
-      }
-      const msg = document.getElementById('messageArea');
-      if (wrong === 0) {
-        msg.textContent = '✅ Toutes les lettres saisies sont correctes !';
-        msg.className = 'message success';
-      } else {
-        msg.textContent = `❌ ${wrong} lettre${wrong>1?'s':''} à corriger.`;
-        msg.className = 'message error';
-      }
-    }
-
-    function hint() {
-      const word = currentFocus.word;
-      if (!word) { showMsg("Clique d'abord sur un mot !", ''); return; }
-      const key = `${word.num}${word.dir}`;
-      if (solvedWords[key]) { showMsg('✅ Ce mot est déjà complet !', ''); return; }
-
-      for (let i = 0; i < word.word.length; i++) {
-        let r = word.dir==='H' ? word.row       : word.row + i;
-        let c = word.dir==='H' ? word.col + i   : word.col;
-        if (userGrid[r][c] !== word.word[i]) {
-          writeCell(r, c, word.word[i]);
-          hintCount++;
-          checkWordCompletion(r, c);
-          showMsg(`💡 Lettre révélée — ${hintCount} indice${hintCount>1?'s':''}`, '');
-          return;
-        }
-      }
-      showMsg('✅ Ce mot est déjà complet !', '');
-    }
-
-    function reset() {
-      userGrid   = Array.from({length:ROWS}, () => Array(COLS).fill(''));
-      solvedWords = {};
-      hintCount  = 0;
-      renderGrid();
-      updateScore();
-      showMsg('Clique sur une case ou une définition pour commencer ✦', '');
-      document.querySelectorAll('.clue-item').forEach(el => el.classList.remove('done','active'));
-    }
-
-    function showMsg(text, type) {
-      const el = document.getElementById('messageArea');
-      el.textContent = text;
-      el.className   = 'message' + (type ? ' ' + type : '');
-    }
-
-    function renderClues() {
-      const acrossDiv = document.getElementById('cluesAcross');
-      const downDiv   = document.getElementById('cluesDown');
-      acrossDiv.innerHTML = '';
-      downDiv.innerHTML   = '';
-      WORDS.forEach(w => {
-        const div = document.createElement('div');
-        div.className = 'clue-item';
-        div.id        = `clue-${w.num}${w.dir}`;
-        div.innerHTML = `<span class="clue-num">${w.num}</span>${w.clue}`;
-        div.addEventListener('click', () => setFocus(w.row, w.col, w.dir));
-        (w.dir === 'H' ? acrossDiv : downDiv).appendChild(div);
-      });
-    }
-
-    function setupKeyboard() {
-      const rows = [
-        ['A','Z','E','R','T','Y','U','I','O','P'],
-        ['Q','S','D','F','G','H','J','K','L','M'],
-        ['⌫','W','X','C','V','B','N','←','→']
-      ];
-      rows.forEach((keys, idx) => {
-        const rowEl = document.getElementById(`kbRow${idx+1}`);
-        rowEl.innerHTML = '';
-        keys.forEach(key => {
-          const btn = document.createElement('div');
-          btn.className = 'kb-key';
-          btn.setAttribute('role','button');
-          btn.setAttribute('aria-label', key === '⌫' ? 'Effacer' : key === '←' ? 'Gauche' : key === '→' ? 'Droite' : key);
-          if (['⌫','←','→'].includes(key)) btn.classList.add('special');
-          btn.textContent = key;
-          btn.addEventListener('click', () => handleKey(key));
-          rowEl.appendChild(btn);
-        });
-      });
-    }
-
-    function handleKey(key) {
-      if (currentFocus.row === -1) return;
-      const {row, col} = currentFocus;
-
-      if (key === '⌫') {
-        if (userGrid[row][col]) {
-          writeCell(row, col, '');
-        } else {
-          moveFocus(-1);
-        }
-      } else if (key === '←') {
-        moveFocus(-1);
-      } else if (key === '→') {
-        moveFocus(1);
-      } else if (/^[A-Z]$/.test(key)) {
-        writeCell(row, col, key);
-        const word = findWordAt(row, col);
-        if (word) {
-          let idx = word.dir==='H' ? col - word.col : row - word.row;
-          if (idx < word.word.length - 1) {
-            let nr = word.dir==='H' ? word.row       : word.row + idx + 1;
-            let nc = word.dir==='H' ? word.col+idx+1 : word.col;
-            setFocus(nr, nc, word.dir);
-          }
-        }
-      }
-    }
-
-    function moveFocus(delta) {
-      const {row, col} = currentFocus;
-      const word = findWordAt(row, col);
-      if (!word) return;
-      let idx = word.dir==='H' ? col - word.col : row - word.row;
-      let ni  = idx + delta;
-      if (ni >= 0 && ni < word.word.length) {
-        let nr = word.dir==='H' ? word.row       : word.row + ni;
-        let nc = word.dir==='H' ? word.col + ni  : word.col;
-        setFocus(nr, nc, word.dir);
-      }
-    }
-
-    document.addEventListener('keydown', e => {
-      const k = e.key;
-      if (k === 'Backspace')    { e.preventDefault(); handleKey('⌫'); }
-      else if (k === 'ArrowLeft' || k === 'ArrowUp')  { e.preventDefault(); handleKey('←'); }
-      else if (k === 'ArrowRight'|| k === 'ArrowDown') { e.preventDefault(); handleKey('→'); }
-      else if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); handleKey(k.toUpperCase()); }
-    });
-
-    // Init
-    renderGrid();
-    renderClues();
-    setupKeyboard();
-    updateScore();
-
-    document.getElementById('verifyBtn').addEventListener('click', verify);
-    document.getElementById('hintBtn').addEventListener('click', hint);
-    document.getElementById('resetBtn').addEventListener('click', reset);
-    document.getElementById('winClose').addEventListener('click', () => {
-      document.getElementById('winOverlay').classList.remove('visible');
-      reset();
-    });
-    document.getElementById('winOverlay').addEventListener('click', e => {
-      if (e.target === e.currentTarget) document.getElementById('winOverlay').classList.remove('visible');
-    });
-
-    const toggleBtn = document.getElementById('menuToggle');
-    const navMenu   = document.getElementById('mainNav');
-    if (toggleBtn && navMenu) {
-      toggleBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
-      navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        if (window.innerWidth <= 768) navMenu.classList.remove('active');
-      }));
-    }
-  })();
-  </script>
 </body>
 </html>
