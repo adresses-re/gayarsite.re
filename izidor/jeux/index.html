@@ -3,114 +3,336 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeux d'Izidor — Gayarsite.re</title>
-  <meta name="description" content="Menu des jeux d'Izidor : labyrinthe, mots croisés, mots fléchés et jardin des secrets.">
+  <meta name="theme-color" content="#f2f8ff">
+  <title>Les jeux d’Izidor – À toi de jouer ! | Gayarsite.re</title>
+  <meta name="description" content="Retrouve les jeux d’Izidor : labyrinthe, mots croisés, mots fléchés et Jardin des secrets. Des petits défis amusants pour jouer et apprendre.">
   <link rel="stylesheet" href="../../assets/commun/css/style.css">
   <link rel="stylesheet" href="../../assets/commun/css/theme-izidor.css">
   <style>
-    .hero{padding:var(--sp-2xl) 0 0}
-    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-xl);align-items:center}
-    .hero h1{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:var(--sp-md)}
-    .hero p{color:var(--color-muted);max-width:42rem}
-    .section{padding:var(--sp-2xl) 0}
-    .page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-lg)}
-    .panel{background:var(--color-light);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-lg);box-shadow:var(--shadow-sm)}
-    .panel h3{font-size:var(--text-xl);margin-bottom:.5rem}
-    .panel p{color:var(--color-muted);margin:0}
-    .game-card{display:flex;flex-direction:column;gap:var(--sp-md);min-height:100%}
-    .game-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,rgba(160,82,45,.14),rgba(212,165,116,.24));border:1px solid var(--color-border)}
-    .btn-row{display:flex;flex-wrap:wrap;gap:var(--sp-md)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid transparent}
-    .btn-primary{background:var(--color-primary);color:#fff}
-    .btn-secondary{background:transparent;border-color:var(--color-border);color:var(--color-text)}
-    .btn-primary:hover{background:#733f22}
-    .btn-secondary:hover{border-color:var(--color-primary);color:var(--color-primary)}
-    .intro-box{background:linear-gradient(135deg,rgba(212,165,116,.12),rgba(255,250,245,.95));border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-lg)}
-    .intro-box p{margin:0;color:var(--color-muted)}
-    .tip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-lg)}
-    .tip{background:var(--color-light);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--sp-lg)}
-    .tip h3{font-size:var(--text-lg);margin-bottom:.5rem}
-    .tip p{color:var(--color-muted);margin:0}
-    .cta-box{margin:var(--sp-2xl) 0;background:linear-gradient(135deg,var(--color-primary),#7a4526);color:#fff;border-radius:calc(var(--radius-lg) + .5rem);padding:var(--sp-2xl);text-align:center}
-    .cta-box p{max-width:36rem;margin:0 auto var(--sp-lg);color:rgba(255,255,255,.92)}
-    .cta-box .btn{background:#fff;color:var(--color-primary)}
-    @media (max-width: 900px){.hero-inner,.page-grid,.tip-grid{grid-template-columns:1fr}}
-    @media (max-width: 640px){.hero{padding:var(--sp-xl) 0 0}.section{padding:var(--sp-xl) 0}.btn-row{flex-direction:column}.btn,.cta-box .btn{width:100%}}
+    :root {
+      --kid-ink: #24334d;
+      --kid-muted: #52627a;
+      --kid-blue: #2867c7;
+      --kid-blue-dark: #1d4f9b;
+      --kid-yellow: #ffcf56;
+      --kid-paper: #ffffff;
+      --kid-line: #dce7f3;
+      --kid-shadow: 0 12px 30px rgba(37, 68, 112, .10);
+      --kid-radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body.theme-izidor {
+      margin: 0;
+      color: var(--kid-ink);
+      background:
+        radial-gradient(circle at 8% 7%, rgba(255, 213, 105, .28), transparent 18rem),
+        radial-gradient(circle at 94% 24%, rgba(118, 205, 190, .22), transparent 20rem),
+        linear-gradient(180deg, #f3f8ff 0%, #fffdf6 55%, #f2f8ff 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 4px solid #f0ad24;
+      outline-offset: 4px;
+    }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .hero { padding: clamp(36px, 7vw, 82px) 0 34px; }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr);
+      gap: clamp(24px, 5vw, 58px);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      color: #275b9e;
+      background: #e4f0ff;
+      border: 1px solid #cfe2fb;
+      font-size: .88rem;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 720px;
+      margin: 18px 0 14px;
+      color: #203d68;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      font-weight: 900;
+    }
+    .hero h1 span { color: #e28b27; }
+    .hero p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--kid-muted);
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      line-height: 1.7;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .btn {
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 23px;
+      border: 2px solid transparent;
+      border-radius: 17px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 850;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #fff;
+      background: var(--kid-blue);
+      box-shadow: 0 7px 0 var(--kid-blue-dark), 0 12px 20px rgba(40,103,199,.16);
+    }
+    .btn-primary:hover { background: #3478dc; }
+    .btn-secondary {
+      color: #28527f;
+      background: #fff;
+      border-color: #cbdced;
+      box-shadow: 0 5px 0 #dce7f3;
+    }
+    .btn-secondary:hover { background: #f5faff; }
+
+    .welcome-card {
+      position: relative;
+      padding: clamp(24px, 4vw, 36px);
+      overflow: hidden;
+      border: 2px solid #f0dfae;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #fff8df, #fff 76%);
+      box-shadow: var(--kid-shadow);
+    }
+    .welcome-card::after {
+      content: "🌟";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 2.4rem;
+      transform: rotate(12deg);
+    }
+    .welcome-art {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 16px;
+      border-radius: 28px;
+      background: #ffebad;
+      font-size: 3.2rem;
+    }
+    .welcome-card h2 { margin: 0 0 8px; color: #684b19; font-size: 1.55rem; }
+    .welcome-card p { margin: 0; color: #655b47; font-size: 1.02rem; }
+
+    .section { padding: clamp(34px, 5vw, 58px) 0; }
+    .section-heading { margin-bottom: 26px; text-align: center; }
+    .section-title {
+      margin: 0;
+      color: #203d68;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -.025em;
+    }
+    .section-subtitle { margin: 10px auto 0; max-width: 620px; color: var(--kid-muted); }
+    .page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 270px;
+      padding: clamp(22px, 3.5vw, 32px);
+      border: 2px solid var(--kid-line);
+      border-radius: var(--kid-radius);
+      background: var(--kid-paper);
+      box-shadow: var(--kid-shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #b8d2f0;
+      box-shadow: 0 18px 36px rgba(37, 68, 112, .14);
+    }
+    .game-icon {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 auto;
+      border-radius: 23px;
+      font-size: 2.65rem;
+      box-shadow: inset 0 -4px 0 rgba(30, 55, 85, .06);
+    }
+    .game-card:nth-child(1) .game-icon { background: #e8eaff; }
+    .game-card:nth-child(2) .game-icon { background: #e1f6e9; }
+    .game-card:nth-child(3) .game-icon { background: #fff0d9; }
+    .game-card:nth-child(4) .game-icon { background: #e3f5ef; }
+    .game-card h3 { margin: 2px 0 0; color: #253f67; font-size: 1.45rem; line-height: 1.25; font-weight: 900; }
+    .game-card p { margin: 0 0 8px; color: var(--kid-muted); font-size: 1.02rem; }
+    .game-card .btn { width: 100%; margin-top: auto; }
+
+    .tips-section { background: rgba(226, 239, 252, .55); border-block: 1px solid #e0eaf5; }
+    .tip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tip {
+      padding: 22px;
+      border: 1px solid #dce7f3;
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+    }
+    .tip-icon { display: block; margin-bottom: 8px; font-size: 1.9rem; }
+    .tip h3 { margin: 0 0 5px; color: #294b76; font-size: 1.15rem; }
+    .tip p { margin: 0; color: var(--kid-muted); font-size: .98rem; }
+
+    .cta-box {
+      margin: 50px 0 64px;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 32px;
+      color: #fff;
+      text-align: center;
+      background: linear-gradient(130deg, #2867c7, #398d9b);
+      box-shadow: 0 14px 30px rgba(40, 103, 199, .2);
+    }
+    .cta-box h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; }
+    .cta-box p { max-width: 620px; margin: 0 auto 22px; color: rgba(255,255,255,.94); }
+    .cta-box .btn { min-width: 220px; color: #294c76; background: #fff4cf; box-shadow: 0 5px 0 #e9c66c; }
+    .page-footer { padding: 0 0 28px; color: #64748b; text-align: center; font-size: .9rem; }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .welcome-card { max-width: 620px; }
+      .tip-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body.theme-izidor { font-size: 16px; }
+      .container { width: min(100% - 28px, 540px); }
+      .hero { padding-top: 32px; }
+      .hero h1 { font-size: clamp(2.45rem, 12vw, 3.5rem); }
+      .btn-row { flex-direction: column; }
+      .btn-row .btn { width: 100%; }
+      .page-grid { grid-template-columns: 1fr; gap: 16px; }
+      .game-card { min-height: 0; padding: 23px; }
+      .game-card .btn { min-height: 58px; }
+      .welcome-card { border-radius: 25px; }
+      .cta-box { margin: 28px 0 42px; border-radius: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body class="theme-izidor">
   <main id="contenu">
-    <section class="hero">
+    <section class="hero" aria-labelledby="titre-principal">
       <div class="container hero-inner">
         <div>
-          <span class="eyebrow" style="display:inline-block;font-size:var(--text-sm);letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--sp-md)">Menu des jeux</span>
-          <h1>Les jeux d'Izidor</h1>
-          <p>Quatre mini-jeux pour prolonger l'histoire de Ti Malo et explorer l'univers d'Izidor.</p>
+          <span class="eyebrow">🎮 Le coin des jeux</span>
+          <h1 id="titre-principal">Les jeux <span>d’Izidor</span></h1>
+          <p>Prêt·e pour l’aventure ? Choisis ton défi, ouvre grand les yeux et amuse-toi dans l’univers de Ti Malo et d’Izidor !</p>
           <div class="btn-row">
-            <a href="../index.html" class="btn btn-primary">Lire l'histoire</a>
-            <a href="../../index.html" class="btn btn-secondary">Retour accueil</a>
+            <a href="../index.html" class="btn btn-primary">📖 Lire l’histoire</a>
+            <a href="../../index.html" class="btn btn-secondary">🏠 Retour à l’accueil</a>
           </div>
         </div>
-        <aside class="intro-box">
-          <h2 class="section-title" style="margin-bottom:.5rem">Choisis un jeu</h2>
-          <p>Chaque carte ouvre un petit jeu lié au conte, au trésor et au partage.</p>
+        <aside class="welcome-card" aria-label="Bienvenue dans les jeux">
+          <div class="welcome-art" aria-hidden="true">🧭</div>
+          <h2>À toi de jouer !</h2>
+          <p>Il y a quatre jeux à découvrir. Choisis celui qui te fait envie : tu peux changer quand tu veux !</p>
         </aside>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="titre-jeux">
       <div class="container">
-        <h2 class="section-title">Les 4 jeux</h2>
+        <div class="section-heading">
+          <h2 class="section-title" id="titre-jeux">Choisis ton aventure</h2>
+          <p class="section-subtitle">Quatre petits défis pour observer, réfléchir, chercher et apprendre en s’amusant.</p>
+        </div>
         <div class="page-grid">
           <article class="panel game-card">
-            <div class="game-icon">🧩</div>
-            <h3>Labyrinthe</h3>
-            <p>Aide Ti Malo à traverser la ravine et rejoindre le trésor.</p>
-            <a class="btn btn-primary" href="labyrinthe.html">Ouvrir</a>
+            <div class="game-icon" aria-hidden="true">🧩</div>
+            <h3>Le labyrinthe</h3>
+            <p>Aide Ti Malo à traverser la ravine et à retrouver le chemin du trésor.</p>
+            <a class="btn btn-primary" href="labyrinthe.html" aria-label="Jouer au labyrinthe">Jouer au labyrinthe <span aria-hidden="true">➜</span></a>
           </article>
 
           <article class="panel game-card">
-            <div class="game-icon">✍️</div>
-            <h3>Mots croisés</h3>
-            <p>Retrouve les mots importants de l'histoire.</p>
-            <a class="btn btn-primary" href="mots-croises.html">Ouvrir</a>
+            <div class="game-icon" aria-hidden="true">✍️</div>
+            <h3>Les mots croisés</h3>
+            <p>Retrouve les mots importants de l’histoire et complète la grille.</p>
+            <a class="btn btn-primary" href="mots-croises.html" aria-label="Jouer aux mots croisés">Jouer aux mots croisés <span aria-hidden="true">➜</span></a>
           </article>
 
           <article class="panel game-card">
-            <div class="game-icon">🔤</div>
-            <h3>Mots fléchés</h3>
-            <p>Complète la grille avec les bons mots du conte.</p>
-            <a class="btn btn-primary" href="mots-fleches.html">Ouvrir</a>
+            <div class="game-icon" aria-hidden="true">🔤</div>
+            <h3>Les mots fléchés</h3>
+            <p>Lis les indices et trouve les bons mots pour remplir les cases.</p>
+            <a class="btn btn-primary" href="mots-fleches.html" aria-label="Jouer aux mots fléchés">Jouer aux mots fléchés <span aria-hidden="true">➜</span></a>
           </article>
 
           <article class="panel game-card">
-            <div class="game-icon">🌱</div>
-            <h3>Jardin des secrets</h3>
-            <p>Clique les bonnes fleurs pour trouver l'indice secret.</p>
-            <a class="btn btn-primary" href="jardin-secrets.html">Ouvrir</a>
+            <div class="game-icon" aria-hidden="true">🌱</div>
+            <h3>Le Jardin des secrets</h3>
+            <p>Explore les parcelles du jardin et découvre les trésors cachés.</p>
+            <a class="btn btn-primary" href="jardin-secrets.html" aria-label="Jouer au Jardin des secrets">Jouer au jardin <span aria-hidden="true">➜</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section tips-section" aria-labelledby="titre-reperes">
       <div class="container">
-        <h2 class="section-title">Repères</h2>
+        <div class="section-heading">
+          <h2 class="section-title" id="titre-reperes">Quelques petits repères</h2>
+          <p class="section-subtitle">Prends ton temps : le plus important, c’est de t’amuser !</p>
+        </div>
         <div class="tip-grid">
-          <article class="tip"><h3>Liens relatifs</h3><p>Les chemins restent stables sur GitHub Pages.</p></article>
-          <article class="tip"><h3>Mobile first</h3><p>Les cartes passent en colonne sur petit écran.</p></article>
-          <article class="tip"><h3>Simple</h3><p>Une seule page menu pour tous les jeux.</p></article>
+          <article class="tip">
+            <span class="tip-icon" aria-hidden="true">🌈</span>
+            <h3>Choisis ton jeu</h3>
+            <p>Tu peux commencer par le jeu que tu préfères et en essayer un autre ensuite.</p>
+          </article>
+          <article class="tip">
+            <span class="tip-icon" aria-hidden="true">📱</span>
+            <h3>Joue partout</h3>
+            <p>Les cartes s’adaptent à ton écran, sur ordinateur, tablette ou téléphone.</p>
+          </article>
+          <article class="tip">
+            <span class="tip-icon" aria-hidden="true">💡</span>
+            <h3>À ton rythme</h3>
+            <p>Observe bien, essaie, recommence et découvre de nouvelles astuces.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="container">
+    <section class="container" aria-labelledby="titre-retour">
       <div class="cta-box">
-        <h2>Retour à l'univers</h2>
-        <p>Tu peux revenir à l'histoire d'Izidor ou à l'accueil du site à tout moment.</p>
-        <a class="btn" href="../index.html">Retour à Izidor</a>
+        <h2 id="titre-retour">Envie de retrouver l’histoire ?</h2>
+        <p>Repars à l’aventure avec Izidor et Ti Malo, ou reviens à l’accueil du site.</p>
+        <a class="btn" href="../index.html">📚 Retour à l’histoire d’Izidor</a>
       </div>
     </section>
   </main>
+  <footer class="page-footer">
+    <div class="container">Amuse-toi bien dans l’univers d’Izidor ! 🌟</div>
+  </footer>
 </body>
 </html>
